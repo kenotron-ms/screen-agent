@@ -1,0 +1,57 @@
+site_name: screen-agent
+site_description: Screen capture tool and MCP server for Claude Code
+site_url: https://yourusername.github.io/screen-agent
+repo_url: https://github.com/yourusername/screen-agent
+repo_name: screen-agent
+
+theme:
+  name: material
+  palette:
+    - scheme: default
+      primary: blue grey
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - scheme: slate
+      primary: blue grey
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.top
+    - search.highlight
+    - search.suggest
+    - content.code.copy
+
+plugins:
+  - search
+
+markdown_extensions:
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences
+  - pymdownx.inlinehilite
+  - admonition
+  - pymdownx.details
+  - pymdownx.tabbed:
+      alternate_style: true
+  - attr_list
+  - md_in_html
+
+nav:
+  - Home: index.md
+  - Getting Started: getting-started.md
+  - Guides:
+      - CLI Usage: guides/cli.md
+      - MCP Integration: guides/mcp.md
+      - Python API: guides/python-api.md
+  - Reference:
+      - CLI Commands: reference/cli-commands.md
+      - API Reference: reference/api.md
+  - Troubleshooting: troubleshooting.md
+  - Contributing: contributing.md
+  - Changelog: changelog.md
