@@ -1,0 +1,54 @@
+[project]
+name = "screen-agent"
+version = "0.1.0"
+description = "Screen capture tool and MCP server for Claude Code - capture screenshots during AI conversations"
+authors = [
+    { name = "Ken", email = "ken@example.com" }
+]
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "mss>=9.0.0",           # Cross-platform screen capture
+    "pillow>=10.0.0",       # Image processing
+    "click>=8.1.0",         # CLI framework
+    "fastmcp>=0.1.0",       # MCP server framework
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-cov>=4.1.0",
+    "ruff>=0.1.0",
+    "pyright>=1.1.0",
+]
+macos = [
+    "pyobjc-framework-Quartz>=10.0",  # macOS window enumeration (future)
+]
+
+[project.scripts]
+screen-agent = "screen_agent.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W"]
+ignore = ["E501"]  # Line length handled by formatter
+
+[tool.pyright]
+pythonVersion = "3.11"
+typeCheckingMode = "basic"
+reportMissingImports = true
+reportMissingTypeStubs = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --cov=screen_agent --cov-report=term-missing"
