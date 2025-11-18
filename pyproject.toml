@@ -8,10 +8,10 @@ authors = [
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
-    "mss>=9.0.0",           # Cross-platform screen capture
-    "pillow>=10.0.0",       # Image processing
-    "click>=8.1.0",         # CLI framework
-    "fastmcp>=0.1.0",       # MCP server framework
+    "mss>=9.0.0", # Cross-platform screen capture
+    "pillow>=10.0.0", # Image processing
+    "click>=8.1.0", # CLI framework
+    "fastmcp>=0.1.0", # MCP server framework
 ]
 
 [project.optional-dependencies]
@@ -52,3 +52,9 @@ python_files = ["test_*.py"]
 python_classes = ["Test*"]
 python_functions = ["test_*"]
 addopts = "-v --cov=screen_agent --cov-report=term-missing"
+
+[dependency-groups]
+dev = [
+    "pyright>=1.1.407",
+    "ruff>=0.14.5",
+]
